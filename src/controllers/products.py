@@ -463,6 +463,7 @@ async def upload_product_image(
         with open(file_path, "wb") as file:
             file.write(content)
 
+        old_image = product["image"]
         cursor.execute("""
             UPDATE products
             SET image = %s
@@ -470,6 +471,15 @@ async def upload_product_image(
         """, (filename, article))
 
         conn.commit()
+
+        # Удаляем предыдущее пользовательское изображение после успешного обновления БД.
+        if old_image and old_image not in {
+            "101.jpg", "102.jpg", "103.jpg", "104.jpg", "105.jpg",
+            "106.jpg", "107.jpg", "108.jpg", "109.jpg", "110.jpg"
+        }:
+            old_path = IMAGE_DIR / Path(old_image).name
+            if old_path.is_file() and old_path != file_path:
+                old_path.unlink()
 
         return {
             "message": "Изображение успешно загружено",
