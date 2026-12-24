@@ -44,7 +44,7 @@ def get_user_role(
             FROM users
             JOIN roles ON users.role_id = roles.id
             WHERE users.login = %s
-        """, login)
+        """, (login,))
 
         user = cursor.fetchone()
 
@@ -189,6 +189,10 @@ async def create_order(
             "message": "Заказ успешно добавлен",
             "order_number": body.order_number
         }
+
+    except HTTPException:
+        conn.rollback()
+        raise
 
     except Exception:
         conn.rollback()
