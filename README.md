@@ -46,7 +46,7 @@ demo-exam-practice/
 В корневой папке проекта активировать виртуальное окружение, установить необходимые библиотеки при их отсутствии:
 
 ```bash
-pip install fastapi uvicorn pymssql "passlib[bcrypt]" "python-jose[cryptography]" python-multipart
+pip install -r requirements.txt
 ```
 
 Запустить сервер:
