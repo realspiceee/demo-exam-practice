@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import Login from './pages/Login'
 import Products from './pages/Products'
@@ -36,15 +36,7 @@ function Workspace({ user, setUser, guest = false }) {
           <button className="button button-quiet" onClick={logout}>{guest ? 'Ко входу' : 'Выйти'}</button>
         </div>
       </header>
-      <main className="main-content">
-        <Routes>
-          <Route path="/products" element={<Products user={user} guest={guest} />} />
-          <Route path="/products/new" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
-          <Route path="/products/:article/edit" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
-          <Route path="/orders" element={!guest && ['Менеджер', 'Администратор'].includes(user?.role) ? <Orders user={user} /> : <Navigate to="/products" />} />
-          <Route path="*" element={<Navigate to="/products" />} />
-        </Routes>
-      </main>
+      <main className="main-content"><Outlet /></main>
       <footer className="footer">SHOES STORE <span>Система учёта товаров и заказов</span></footer>
     </div>
   )
@@ -54,6 +46,7 @@ function AppRoutes() {
   const [user, setUser] = useState(null)
   const [guest, setGuest] = useState(false)
   const [checking, setChecking] = useState(true)
+
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (!token) {
@@ -65,13 +58,22 @@ function AppRoutes() {
       .catch(() => localStorage.removeItem('token'))
       .finally(() => setChecking(false))
   }, [])
+
   if (checking) return <div className="loading-screen">Загрузка…</div>
+
   return (
     <Routes>
       <Route path="/login" element={<Login onLogin={value => { setUser(value); setGuest(false) }} onGuest={() => setGuest(true)} />} />
-      <Route path="/*" element={user || guest
+      <Route path="/" element={user || guest
         ? <Workspace user={user} setUser={setUser} guest={guest} />
-        : <Navigate to="/login" replace />} />
+        : <Navigate to="/login" replace />}>
+        <Route index element={<Navigate to="/products" replace />} />
+        <Route path="products" element={<Products user={user} guest={guest} />} />
+        <Route path="products/new" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
+        <Route path="products/:article/edit" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
+        <Route path="orders" element={!guest && ['Менеджер', 'Администратор'].includes(user?.role) ? <Orders user={user} /> : <Navigate to="/products" />} />
+      </Route>
+      <Route path="*" element={<Navigate to={user || guest ? '/products' : '/login'} replace />} />
     </Routes>
   )
 }
