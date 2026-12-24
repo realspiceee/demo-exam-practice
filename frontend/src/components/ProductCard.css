@@ -1,1 +1,136 @@
-.product-list{display:grid;gap:13px}.product-card{display:grid;grid-template-columns:150px minmax(0,1fr) 155px;gap:20px;padding:16px;background:#fff;border:1px solid #e3e7e1;border-radius:10px;align-items:center;transition:box-shadow .2s}.product-card:hover{box-shadow:0 8px 26px #1d392a0c}.product-card.big-discount{background:#2E8B57;color:#fff;border-color:#2E8B57}.product-card.no-stock{background:#e3f2fb;border-color:#c4e1f1;color:#233d4d}.product-photo{height:125px;background:#f5f6f3;border-radius:7px;display:grid;place-items:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:contain}.product-info{min-width:0}.product-overline{display:flex;gap:12px;align-items:center;color:#78877a;font-size:9px;letter-spacing:1px;text-transform:uppercase}.big-discount .product-overline,.big-discount .product-meta{color:#e1f2e5}.no-stock .product-overline{color:#5d8197}.product-info h3{font:22px Georgia,serif;margin:9px 0 6px;color:inherit}.product-description{font-size:12px;line-height:1.5;color:inherit;opacity:.78;margin-bottom:13px}.product-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:#748076;font-size:10px}.product-meta b{font-weight:600;color:inherit}.product-price{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.discount-label{font-size:10px;color:#67816b;background:#edf4ed;padding:5px 8px;border-radius:4px}.big-discount .discount-label{background:#ffffff25;color:#fff}.no-stock .discount-label{background:#d2eaf7;color:#426b80}.product-price s{font-size:12px;color:#d84a3e}.product-price s{font-size:12px;color:#d84a3e}.product-price>strong{font-size:19px;color:#111}.card-actions{display:flex;gap:6px;margin-top:7px}.card-actions button{border:1px solid #d9e0d8;background:#fff;color:#36513d;border-radius:5px;padding:6px 8px;font-size:10px;cursor:pointer}.card-actions .delete-action{color:#a43e34}.big-discount .card-actions button{border-color:#ffffff80}@media(max-width:760px){.product-card{grid-template-columns:90px 1fr;gap:12px}.product-photo{height:100px}.product-price{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center}.product-info h3{font-size:18px}.product-meta{display:grid;gap:4px}}
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 140px;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid #565656;
+  background: #FFFFFF;
+  align-items: stretch;
+}
+
+.product-card.big-discount {
+  background: #2E8B57;
+  color: #FFFFFF;
+}
+
+.product-card.no-stock {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.product-photo {
+  width: 100%;
+  height: 180px;
+  padding: 4px;
+  border: 2px solid #461414;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.product-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #000000;
+}
+
+.product-overline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.product-info h3 {
+  margin: 4px 0;
+  font-size: 19px;
+}
+
+.product-description {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.product-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 7px;
+  padding: 8px;
+  border: 2px solid #461414;
+  background: #FFFFFF;
+  color: #000000;
+  text-align: center;
+}
+
+.discount-label {
+  font-weight: bold;
+}
+
+.product-price s {
+  color: #FF2A2A;
+}
+
+.product-price > strong {
+  color: #000000;
+  font-size: 19px;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-actions button {
+  padding: 6px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  background: #00FA9A;
+  color: #000000;
+}
+
+.card-actions .delete-action {
+  background: #FFFFFF;
+}
+
+@media (max-width: 760px) {
+  .product-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .product-photo {
+    height: 120px;
+  }
+
+  .product-price {
+    grid-column: 1 / -1;
+  }
+}
