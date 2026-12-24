@@ -39,7 +39,7 @@ export default function ProductForm() {
     ]).then(([lookup, list]) => {
       setOptions(lookup.data)
       if (editing) {
-        const found = list.data.find(item => item.article === decodeURIComponent(article))
+        const found = list.data.find(item => item.article === article)
         if (!found) { setError('Товар не найден.'); return }
         setForm({ ...empty, ...found })
         setPreview(found.image ? `/api/images/${found.image}` : '')
