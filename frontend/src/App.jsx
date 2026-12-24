@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Products from './pages/Products'
 import Orders from './pages/Orders'
 import ProductForm from './pages/ProductForm'
+import logo from './assets/Icon.png'
 import './App.css'
 
 axios.defaults.baseURL = ''
@@ -20,8 +21,8 @@ function Workspace({ user, setUser, guest = false }) {
     <div className="app-shell">
       <header className="topbar">
         <button className="brand" onClick={() => navigate('/products')}>
-          <span className="brand-mark">S</span>
-          <span><strong>SHOES STORE</strong><small>Магазин обуви</small></span>
+          <img className="brand-logo" src={logo} alt="Логотип магазина обуви" />
+          <span><strong>Магазин обуви</strong><small>Система учёта товаров и заказов</small></span>
         </button>
         <nav>
           <button className="nav-link active" onClick={() => navigate('/products')}>Товары</button>
@@ -37,7 +38,7 @@ function Workspace({ user, setUser, guest = false }) {
         </div>
       </header>
       <main className="main-content"><Outlet /></main>
-      <footer className="footer">SHOES STORE <span>Система учёта товаров и заказов</span></footer>
+      <footer className="footer">Магазин обуви <span>Система учёта товаров и заказов</span></footer>
     </div>
   )
 }
