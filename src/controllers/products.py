@@ -94,6 +94,26 @@ class Product(BaseModel):
     image: str | None = None
 
 
+# Справочники для формы добавления и редактирования товара
+@router.get("/options")
+async def get_product_options():
+    conn = getConnection()
+    try:
+        cursor = conn.cursor(as_dict=True)
+        result = {}
+        for key, query in {
+            "categories": "SELECT id, name FROM category ORDER BY name",
+            "producers": "SELECT id, name FROM producer ORDER BY name",
+            "suppliers": "SELECT id, name FROM supplier ORDER BY name",
+            "units": "SELECT id, value AS name FROM units ORDER BY value"
+        }.items():
+            cursor.execute(query)
+            result[key] = cursor.fetchall()
+        return result
+    finally:
+        conn.close()
+
+
 # Получение списка товаров с поиском, фильтрацией и сортировкой
 @router.get("/")
 async def get_products(
