@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src.controllers.products import router as products_router
 from src.controllers.auth import router as auth_router
+from src.controllers.orders import router as orders_router
 
 logger = logging.getLogger(__name__)
 app = FastAPI(
@@ -28,6 +29,7 @@ app.add_middleware(
 
 app.include_router(products_router)
 app.include_router(auth_router)
+app.include_router(orders_router)
 
 @app.get("/api/")
 async def root():
