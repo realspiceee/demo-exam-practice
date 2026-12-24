@@ -366,7 +366,7 @@ async def delete_product(
 
         # Проверяем, используется ли товар в заказах
         cursor.execute("""
-            SELECT TOP 1 id
+            SELECT TOP 1 article
             FROM order_items
             WHERE article = %s
         """, article)
@@ -479,7 +479,10 @@ async def upload_product_image(
         }:
             old_path = IMAGE_DIR / Path(old_image).name
             if old_path.is_file() and old_path != file_path:
-                old_path.unlink()
+                try:
+                    old_path.unlink()
+                except OSError:
+                    pass
 
         return {
             "message": "Изображение успешно загружено",
