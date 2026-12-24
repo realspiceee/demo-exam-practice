@@ -11,8 +11,8 @@ from src.controllers.orders import router as orders_router
 
 logger = logging.getLogger(__name__)
 app = FastAPI(
-    title="File Processing API",
-    description="API для онлайн-магазина",
+    title="Shoes Store API",
+    description="API интернет-магазина обуви",
     version="1.0.0",
 )
 
