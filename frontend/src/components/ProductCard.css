@@ -1,0 +1,84 @@
+.product-card {
+    display: grid;
+    grid-template-columns: 200px 1fr 140px;
+    gap: 16px;
+    border: 2px solid #565656;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: #ffffff;
+    align-items: stretch;
+}
+
+/* Фон для товаров со скидкой больше 15%*/
+.product-card-big-discount {
+    background-color: #2E8B57;
+    color: #ffffff;
+}
+
+/* Блок с фото */
+#photo {
+    box-sizing: border-box;
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    border: 2px solid #461414;
+    padding: 4px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.product-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* contain лучше cover для товаров, чтобы не обрезались края */
+    object-position: center;
+    display: block;
+}
+
+/* Блок с описанием */
+.product-card-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    gap: 6px;
+    border: 1px solid #020101;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.product-card-info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.product-card-title {
+    font-weight: bold;
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+}
+
+/* Выделение старой перечеркнутой цены красным */
+.product-card-info s {
+    color: #ff2a2a;
+    margin-right: 6px;
+}
+
+/* Блок со скидкой */
+.product-card-discount {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1b3611;
+    background-color: #ffffff;
+    border: 2px solid #461414;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.product-card-discount p {
+    margin: 4px 0;
+}
