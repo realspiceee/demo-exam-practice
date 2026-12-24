@@ -130,6 +130,10 @@ async def get_products(
         query = """
             SELECT
                 p.article,
+                p.unit_id,
+                p.supplier_id,
+                p.producer_id,
+                p.category_id,
                 p.image,
                 p.name,
                 category.name AS category,
