@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import ProductCard from '../components/ProductCard'
 
 export default function Products({ user, guest }) {
-  const [products, setProducts] = useState([])
+  const [products, setProducts] = useState([])\n  const [supplierNames, setSupplierNames] = useState([])
   const [search, setSearch] = useState('')
   const [supplier, setSupplier] = useState('')
   const [sort, setSort] = useState('asc')
