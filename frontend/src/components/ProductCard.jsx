@@ -1,72 +1,27 @@
-import {useState, useEffect} from 'react'
-import './ProductCard.css'
 import placeholder from '../assets/picture.png'
+import './ProductCard.css'
 
-export default function ProductCard({product}) {
-  const {
-    category,
-    name,
-    description,
-    producer,
-    supplier,
-    price,
-    unit,
-    amount,
-    image,
-    discount
-  } = product
-  const [imgFailed, setImgFailed] = useState(false)
-
-  const imageUrl = image ? `/api/images/${image}` : null
-  const src = !imageUrl || imgFailed ? placeholder : imageUrl
-
-  useEffect(() => {
-    setImgFailed(false)
-  }, [imageUrl])
-
-  const handleError = (e) => {
-    if (e.currentTarget.src === new URL(placeholder , window.location.href).href) {
-      e.currentTarget.onError = null
-      return
-    }
-    setImgFailed(true)
-  }
-
-  // В случае если размер скидки превышает 15%, в качестве фона необходимо применить цвет #2E8B57. 
-  const bigDiscount = Number(discount) > 15
-  const discountClass = "product-card"
-
-  //Если у товара снижена цена, то основная цена должна быть перечеркнута, цвет
-// шрифта красный и рядом с ней указана итоговая цена, цвет шрифта черный
-  const hasDiscount = Number(discount) > 0
-  const finalPrice = hasDiscount ? Number(price) * (1 - Number(discount) / 100) : null
-
+export default function ProductCard({ product, canEdit, onEdit, onDelete }) {
+  const discount = Number(product.discount) || 0
+  const price = Number(product.price) || 0
+  const finalPrice = price * (1 - discount / 100)
+  const noStock = Number(product.amount) <= 0
+  const image = product.image ? `/api/images/${encodeURIComponent(product.image)}` : placeholder
+  const classes = ['product-card', noStock ? 'no-stock' : discount > 15 ? 'big-discount' : ''].filter(Boolean).join(' ')
   return (
-    <div className={bigDiscount ? discountClass + " product-card-big-discount" : discountClass}>
-      <div id="photo">
-        <img src={src} alt='Фото товара' class="product-card-image" onError={handleError}></img>
+    <article className={classes}>
+      <div className="product-photo"><img src={image} alt={product.name} onError={event => { event.currentTarget.src = placeholder }} /></div>
+      <div className="product-info">
+        <div className="product-overline"><span>{product.category}</span><span>АРТИКУЛ {product.article}</span></div>
+        <h3>{product.name}</h3>
+        <p className="product-description">{product.description || 'Описание не указано'}</p>
+        <div className="product-meta"><span>Производитель: <b>{product.producer}</b></span><span>Поставщик: <b>{product.supplier}</b></span><span>На складе: <b>{product.amount} {product.unit}</b></span></div>
       </div>
-      <div id="description" class="product-card-info">
-        <p class="product-card-title">{category} | {name}</p>
-        <p>Описание товара: {description}</p>
-        <p>Производитель: {producer}</p>
-        <p>Поставщик: {supplier}</p>
-        {hasDiscount ?
-        <>
-          <p>Цена: <s>{price}</s> {finalPrice}</p>
-        </>
-        :
-          (<p>Цена: {price}</p>)
-        }
-        <p>Единица измерения: {unit}</p>
-        <p>Количество на складе: {amount}</p>
+      <div className="product-price">
+        <span className="discount-label">{discount ? `−${discount}%` : 'Без скидки'}</span>
+        {discount > 0 ? <><s>{price.toFixed(2)} ₽</s><strong>{finalPrice.toFixed(2)} ₽</strong></> : <strong>{price.toFixed(2)} ₽</strong>}
+        {canEdit && <div className="card-actions"><button onClick={onEdit}>Изменить</button><button className="delete-action" onClick={onDelete}>Удалить</button></div>}
       </div>
-      <div id="discount" class="product-card-discount">
-        <div>
-          <p>Действующая скидка</p>
-          <p>{discount}%</p>
-        </div>
-      </div>
-    </div>
+    </article>
   )
 }
