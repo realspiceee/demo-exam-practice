@@ -92,6 +92,34 @@ class OrderRequest(BaseModel):
     status_id: int
 
 
+# Справочники для формы заказа
+@router.get("/options")
+async def get_order_options(
+    _: None = Depends(require_manager_or_admin)
+):
+    conn = getConnection()
+    try:
+        cursor = conn.cursor(as_dict=True)
+        cursor.execute("SELECT id, name FROM status ORDER BY id")
+        statuses = cursor.fetchall()
+        cursor.execute("SELECT id, address FROM delivery_points ORDER BY id")
+        delivery_points = cursor.fetchall()
+        cursor.execute("""
+            SELECT id, surname, name, patronymic
+            FROM users
+            WHERE role_id = 3
+            ORDER BY surname, name
+        """)
+        clients = cursor.fetchall()
+        return {
+            "statuses": statuses,
+            "delivery_points": delivery_points,
+            "clients": clients
+        }
+    finally:
+        conn.close()
+
+
 # Получить список заказов
 @router.get("/")
 async def get_orders(
