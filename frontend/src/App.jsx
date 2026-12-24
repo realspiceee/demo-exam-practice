@@ -1,27 +1,81 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import Login from './pages/Login'
 import Products from './pages/Products'
+import Orders from './pages/Orders'
+import ProductForm from './pages/ProductForm'
+import './App.css'
 
-function PrivateRoute({ children }) {
-  const token = localStorage.getItem('token')
-  return token ? children : <Navigate to="/login" />
+axios.defaults.baseURL = ''
+
+function Workspace({ user, setUser, guest = false }) {
+  const navigate = useNavigate()
+  const logout = () => {
+    localStorage.removeItem('token')
+    setUser(null)
+    navigate('/login')
+  }
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <button className="brand" onClick={() => navigate('/products')}>
+          <span className="brand-mark">S</span>
+          <span><strong>SHOES STORE</strong><small>Магазин обуви</small></span>
+        </button>
+        <nav>
+          <button className="nav-link active" onClick={() => navigate('/products')}>Товары</button>
+          {!guest && ['Менеджер', 'Администратор'].includes(user?.role) &&
+            <button className="nav-link" onClick={() => navigate('/orders')}>Заказы</button>}
+        </nav>
+        <div className="account">
+          <div className="account-info">
+            <strong>{guest ? 'Гостевой режим' : [user?.surname, user?.name, user?.patronymic].filter(Boolean).join(' ')}</strong>
+            <span>{guest ? 'Гость' : user?.role}</span>
+          </div>
+          <button className="button button-quiet" onClick={logout}>{guest ? 'Ко входу' : 'Выйти'}</button>
+        </div>
+      </header>
+      <main className="main-content">
+        <Routes>
+          <Route path="/products" element={<Products user={user} guest={guest} />} />
+          <Route path="/products/new" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
+          <Route path="/products/:article/edit" element={user?.role === 'Администратор' ? <ProductForm /> : <Navigate to="/products" />} />
+          <Route path="/orders" element={!guest && ['Менеджер', 'Администратор'].includes(user?.role) ? <Orders user={user} /> : <Navigate to="/products" />} />
+          <Route path="*" element={<Navigate to="/products" />} />
+        </Routes>
+      </main>
+      <footer className="footer">SHOES STORE <span>Система учёта товаров и заказов</span></footer>
+    </div>
+  )
+}
+
+function AppRoutes() {
+  const [user, setUser] = useState(null)
+  const [guest, setGuest] = useState(false)
+  const [checking, setChecking] = useState(true)
+  useEffect(() => {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      setChecking(false)
+      return
+    }
+    axios.get('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+      .then(response => setUser(response.data))
+      .catch(() => localStorage.removeItem('token'))
+      .finally(() => setChecking(false))
+  }, [])
+  if (checking) return <div className="loading-screen">Загрузка…</div>
+  return (
+    <Routes>
+      <Route path="/login" element={<Login onLogin={value => { setUser(value); setGuest(false) }} onGuest={() => setGuest(true)} />} />
+      <Route path="/*" element={user || guest
+        ? <Workspace user={user} setUser={setUser} guest={guest} />
+        : <Navigate to="/login" replace />} />
+    </Routes>
+  )
 }
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route
-          path="/products"
-          element={
-            <PrivateRoute>
-              <Products />
-            </PrivateRoute>
-          }
-        />
-        <Route path="*" element={<Navigate to="/login" />} />
-      </Routes>
-    </BrowserRouter>
-  )
+  return <BrowserRouter><AppRoutes /></BrowserRouter>
 }
