@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import logo from '../assets/Icon.png'
 import './Login.css'
 
 export default function Login({ onLogin, onGuest }) {
@@ -37,28 +38,29 @@ export default function Login({ onLogin, onGuest }) {
 
   return (
     <div className="login-page">
-      <section className="login-visual">
-        <div className="visual-label">SHOES STORE / 2026</div>
-        <div className="visual-copy">
-          <span className="eyebrow">УПРАВЛЕНИЕ МАГАЗИНОМ</span>
-          <h1>Всё для<br />удобной работы.</h1>
-          <p>Товары, остатки и заказы — в одном пространстве.</p>
+      <header className="login-visual">
+        <img className="login-logo" src={logo} alt="Логотип магазина обуви" />
+        <div>
+          <div className="visual-label">Магазин обуви</div>
+          <div>Система учёта товаров и заказов</div>
         </div>
-        <div className="visual-bottom"><span>01</span><span>СИСТЕМА УЧЁТА ТОВАРОВ</span></div>
+      </header>
+      <section className="visual-copy">
+        <span className="eyebrow">УПРАВЛЕНИЕ МАГАЗИНОМ</span>
+        <h1>Авторизация пользователя</h1>
+        <p>Для входа в систему введите логин и пароль.</p>
       </section>
       <section className="login-panel">
         <div className="login-card">
-          <div className="login-symbol">S</div>
-          <span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ</span>
           <h2>Вход в систему</h2>
           <p className="login-hint">Введите данные своей учётной записи</p>
           <form onSubmit={submit}>
-            <label>Логин<input value={login} onChange={e => setLogin(e.target.value)} placeholder="Ваш логин" autoComplete="username" required /></label>
-            <label>Пароль<input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Ваш пароль" autoComplete="current-password" required /></label>
+            <label>Логин<input value={login} onChange={e => setLogin(e.target.value)} placeholder="Логин" autoComplete="username" required /></label>
+            <label>Пароль<input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Пароль" autoComplete="current-password" required /></label>
             {error && <div className="form-error" role="alert">{error}</div>}
-            <button className="button button-primary login-submit" disabled={loading}>{loading ? 'Выполняется вход…' : 'Войти в систему'} <span>→</span></button>
+            <button className="button button-primary login-submit" disabled={loading}>{loading ? 'Выполняется вход…' : 'Войти'} <span>→</span></button>
           </form>
-          <div className="guest-separator"><span>или</span></div>
+          <div className="guest-separator">Или</div>
           <button className="guest-button" onClick={guest}>Продолжить как гость <span>→</span></button>
           <p className="login-footnote">Гостю доступен только просмотр товаров.</p>
         </div>
